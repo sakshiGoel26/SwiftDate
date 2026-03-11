@@ -93,8 +93,11 @@ public enum CalendarName: RawRepresentable {
 		case .republicOfChina:			self = CalendarName.republicOfChina
 		case .islamicTabular:			self = CalendarName.islamicTabular
 		case .islamicUmmAlQura:			self = CalendarName.islamicUmmAlQura
-		}
-	}
+        @unknown default:
+            fatalError("Unsupported calendar \(id)")
+        }
+}
+	
 	
 	/// Return a new `Calendar` instance from a given identifier
 	public var calendar: Calendar {
@@ -125,7 +128,8 @@ public enum CalendarName: RawRepresentable {
 	//	Identifier of the calendar
 	public var identifier: Calendar.Identifier {
 		return self.calendar.identifier
-	}
+	
+    }
 }
 
 //MARK: Calendar.Component Extension
@@ -139,26 +143,29 @@ extension Calendar.Component {
 extension Calendar.Component {
 	/// https://github.com/apple/swift-corelibs-foundation/blob/swift-DEVELOPMENT-SNAPSHOT-2016-09-10-a/CoreFoundation/Locale.subproj/CFCalendar.h#L68-L83
 	internal var rawValue: UInt {
-		switch self {
-		case .era:               return 1 << 1
-		case .year:              return 1 << 2
-		case .month:             return 1 << 3
-		case .day:               return 1 << 4
-		case .hour:              return 1 << 5
-		case .minute:            return 1 << 6
-		case .second:            return 1 << 7
-		case .weekday:           return 1 << 9
-		case .weekdayOrdinal:    return 1 << 10
-		case .quarter:           return 1 << 11
-		case .weekOfMonth:       return 1 << 12
-		case .weekOfYear:        return 1 << 13
-		case .yearForWeekOfYear: return 1 << 14
-		case .nanosecond:        return 1 << 15
-		case .calendar:          return 1 << 16
-		case .timeZone:          return 1 << 17
+        switch self {
+        case .era:               return 1 << 1
+        case .year:              return 1 << 2
+        case .month:             return 1 << 3
+        case .day:               return 1 << 4
+        case .hour:              return 1 << 5
+        case .minute:            return 1 << 6
+        case .second:            return 1 << 7
+        case .weekday:           return 1 << 9
+        case .weekdayOrdinal:    return 1 << 10
+        case .quarter:           return 1 << 11
+        case .weekOfMonth:       return 1 << 12
+        case .weekOfYear:        return 1 << 13
+        case .yearForWeekOfYear: return 1 << 14
+        case .nanosecond:        return 1 << 15
+        case .calendar:          return 1 << 16
+        case .timeZone:          return 1 << 17
         case .isLeapMonth:       return 1 << 18
         case .dayOfYear:         return 1 << 19
+        @unknown default:
+            fatalError("Unsupported type \(self)")
         }
+        
 	}
 	
 	internal init?(rawValue: UInt) {
